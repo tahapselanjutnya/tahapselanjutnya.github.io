@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peta 30 Jurusan Kuliah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: navy hero band like the IG carousels, then a filter bar and a card grid; one card per jurusan, same 4 sections in the same order. */
+:root{
+  --navy:#2f3b5c; --navy-deep:#232d48; --ink:#1f2a44; --muted:#5d6782;
+  --paper:#f4f5f8; --card:#ffffff; --line:#dde1ea;
+  --yellow:#ffd23f; --yellow-soft:#fff4c7;
+  --wajib:#b4462f; --wajib-soft:#fbe7e1; --ops:#9a6a00; --ops-soft:#fff1cf; --free:#2f7656; --free-soft:#e1f2e9;
+  --soshum:#5a4fb3; --soshum-soft:#ebe8fb; --saintek:#1f7a8c; --saintek-soft:#e0f2f5;
+  --font-hand:"Patrick Hand","Comic Neue",cursive;
+  --font-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e8ebf3; --muted:#a3abc2; --paper:#151a28; --card:#1e2536; --line:#30394f;
+    --yellow-soft:#3a3214; --wajib:#f0937c; --wajib-soft:#3b221c; --ops:#e8c063; --ops-soft:#352b12; --free:#79cfa6; --free-soft:#173126;
+    --soshum:#b2a9ff; --soshum-soft:#27234a; --saintek:#7fd0de; --saintek-soft:#163339; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e8ebf3; --muted:#a3abc2; --paper:#151a28; --card:#1e2536; --line:#30394f;
+  --yellow-soft:#3a3214; --wajib:#f0937c; --wajib-soft:#3b221c; --ops:#e8c063; --ops-soft:#352b12; --free:#79cfa6; --free-soft:#173126;
+  --soshum:#b2a9ff; --soshum-soft:#27234a; --saintek:#7fd0de; --saintek-soft:#163339; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:15.5px;line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;padding:28px 0 34px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 120px,rgba(255,255,255,.035) 120px 128px);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.brand{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;opacity:.9}
+.brand b{font-weight:800}
+.title-pill{display:inline-block;margin-top:18px;background:var(--yellow);color:var(--navy-deep);font-family:var(--font-hand);font-size:clamp(30px,5vw,44px);line-height:1.1;padding:10px 22px 8px;border-radius:18px;text-wrap:balance}
+.hero p{max-width:62ch;margin:14px 0 0;font-size:16.5px;color:#e4e8f3}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:8px 14px;font-size:14px}
+.stat b{font-family:var(--font-hand);font-size:22px;color:var(--yellow);margin-right:4px;font-weight:400}
+
+/* controls */
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:12px;padding-bottom:12px}
+.search{flex:1 1 220px;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px}
+.search input{flex:1;border:0;background:transparent;font:inherit;color:var(--ink);padding:10px 0;min-width:0}
+.search input:focus{outline:none}
+.search:focus-within{outline:3px solid var(--yellow);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.count{font-size:13.5px;color:var(--muted);margin-left:auto}
+
+/* legend */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;padding:18px 0 4px;font-size:13.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;padding:14px 0 28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px;scroll-margin-top:90px;transition:box-shadow .2s}
+.card.hl{box-shadow:0 0 0 3px var(--yellow)}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.card h2{font-family:var(--font-hand);font-weight:400;font-size:27px;line-height:1.1;margin:0;text-wrap:balance}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px}
+.t-soshum{background:var(--soshum-soft);color:var(--soshum)}
+.t-saintek{background:var(--saintek-soft);color:var(--saintek)}
+.t-ebook{background:var(--yellow);color:var(--navy-deep)}
+.share{flex:none;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:10px;padding:5px 9px;font:inherit;font-size:12.5px;cursor:pointer}
+.share:hover{color:var(--ink)}
+.desc{margin:0}
+.rn{font-size:12.5px;color:var(--muted);margin-top:2px}
+.sec h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 7px;font-weight:800}
+.mk{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.mk li{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:13.5px}
+.kr{margin:0;padding-left:18px;font-size:14.5px}
+.kr li{margin:2px 0}
+.prof{display:flex;gap:10px;align-items:flex-start;border-radius:12px;padding:10px 12px;font-size:14px}
+.prof b{display:block;font-size:13px}
+.p-wajib{background:var(--wajib-soft)} .p-wajib b{color:var(--wajib)}
+.p-opsional{background:var(--ops-soft)} .p-opsional b{color:var(--ops)}
+.p-tidak{background:var(--free-soft)} .p-tidak b{color:var(--free)}
+.dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:5px}
+.d-wajib{background:var(--wajib)} .d-opsional{background:var(--ops)} .d-tidak{background:var(--free)}
+.myth{border:2px dashed var(--line);border-radius:14px;padding:12px;display:grid;gap:8px;font-size:14.5px}
+.myth p{margin:0}
+.myth .m{color:var(--muted)}
+.myth .m::before{content:"Mitos";display:inline-block;font-weight:800;font-size:12px;background:var(--wajib-soft);color:var(--wajib);border-radius:6px;padding:0 7px;margin-right:6px}
+.myth .f::before{content:"Fakta";display:inline-block;font-weight:800;font-size:12px;background:var(--free-soft);color:var(--free);border-radius:6px;padding:0 7px;margin-right:6px}
+.cta{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:12px;font-size:13.5px}
+.cta .more{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:800;font-size:14px;border-radius:10px;padding:8px 13px;white-space:nowrap}
+.btn-y{background:var(--yellow);color:var(--navy-deep)}
+.btn-o{border:1.5px solid var(--navy);color:var(--ink)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn-o{border-color:var(--muted)}}
+:root[data-theme="dark"] .btn-o{border-color:var(--muted)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 10px}
+
+/* footer */
+.foot{background:var(--navy);color:#e4e8f3;padding:30px 0 40px;font-size:14px}
+.foot h2{font-family:var(--font-hand);font-weight:400;color:var(--yellow);font-size:26px;margin:0 0 8px}
+.foot .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.foot p{margin:6px 0;max-width:62ch}
+.foot ul{margin:6px 0;padding-left:18px}
+.foot a{color:#fff}
+
+.sma{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.sma li{background:var(--yellow-soft);border-radius:8px;padding:3px 9px;font-size:13.5px;font-weight:600}
+.mirip{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.mirip li{font-size:14px;border-left:3px solid var(--line);padding-left:10px}
+.mirip b{display:block;font-size:13.5px}
+.alt{display:flex;flex-wrap:wrap;gap:6px}
+.alt a{font-size:13.5px;font-weight:700;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 11px;background:var(--paper)}
+.alt a:hover{border-color:var(--navy)}
+.cmp-btn{flex:none;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:10px;padding:5px 9px;font:inherit;font-size:12.5px;cursor:pointer}
+.cmp-btn[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.topbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tray{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:8;background:var(--navy-deep);color:#fff;border-radius:14px;padding:10px 12px 10px 16px;display:none;align-items:center;gap:12px;font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100% - 24px)}
+.tray.on{display:flex}
+.tray button{font:inherit;font-weight:800;border:0;border-radius:10px;padding:7px 12px;cursor:pointer}
+.tray .go{background:var(--yellow);color:var(--navy-deep)} .tray .clr{background:transparent;color:#cfd5e6}
+.section{padding:30px 0 6px}
+.section h2.hd{font-family:var(--font-hand);font-weight:400;font-size:32px;margin:0 0 4px}
+.section .sub{color:var(--muted);margin:0 0 14px;max-width:62ch}
+.cmp{display:none;background:var(--card);border:2px solid var(--yellow);border-radius:18px;padding:16px;overflow-x:auto}
+.cmp.on{display:block}
+.cmp table{width:100%;border-collapse:collapse;min-width:560px;font-size:14px}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+.cmp thead th{font-family:var(--font-hand);font-weight:400;font-size:24px}
+.cmp th[scope=row]{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);width:150px}
+.cmp ul{margin:0;padding-left:18px}
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:14px}
+.qprog{height:8px;background:var(--paper);border-radius:999px;overflow:hidden}
+.qprog span{display:block;height:100%;background:var(--yellow);transition:width .2s}
+.qq{font-family:var(--font-hand);font-size:26px;line-height:1.2;margin:0}
+.qa{display:grid;gap:8px}
+.qa button{font:inherit;text-align:left;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;padding:11px 14px;cursor:pointer;font-weight:600}
+.qa button:hover{border-color:var(--navy)}
+.qres{display:grid;gap:10px}
+.qres a.r{display:flex;justify-content:space-between;gap:10px;align-items:center;text-decoration:none;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper)}
+.qres a.r b{font-family:var(--font-hand);font-weight:400;font-size:24px}
+.qnav{display:flex;gap:8px;flex-wrap:wrap}
+.qnav button{font:inherit;font-weight:700;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:7px 12px;cursor:pointer}
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px 18px;margin:0}
+.gloss div{font-size:14px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.gloss dt{display:inline;font-weight:800}
+.gloss dd{display:inline;margin:0;color:var(--muted)}
+.gloss dd::before{content:" — "}
+.navlinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.navlinks a{font-size:14px;font-weight:700;text-decoration:none;color:var(--navy-deep);background:#fff;border-radius:999px;padding:6px 14px}
+@media (max-width:600px){.bar{position:static}}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--navy-deep);color:#fff;padding:9px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><b>@tahap.selanjutnya</b><span>clicky.id/tahapselanjutnya</span></div>
+    <h1 class="title-pill">Peta 30 Jurusan Kuliah</h1>
+    <p>Cuplikan jujur 30 jurusan S1 yang paling banyak tersedia dan diminati di Indonesia: belajar apa, kerja jadi apa, perlu lanjut profesi atau nggak, jurusan yang mirip, plus satu mitos yang sering bikin salah pilih.</p>
+    <div class="stats" id="stats"></div>
+    <div class="navlinks"><a href="#kuis">Kuis: jurusan mana cocok?</a><a href="#jurusan">Lihat 30 jurusan</a><a href="#kamus">Kamus singkatan</a></div>
+  </div>
+</header>
+
+<section class="wrap section" id="kuis" aria-labelledby="kuis-h">
+  <h2 class="hd" id="kuis-h">Kuis: jurusan mana yang cocok?</h2>
+  <p class="sub">7 pertanyaan singkat tentang minat dan caramu bekerja. Hasilnya 3 jurusan untuk kamu baca duluan, bukan keputusan akhir.</p>
+  <div class="quiz" id="quiz"></div>
+</section>
+
+<nav class="bar" aria-label="Filter jurusan" id="jurusan">
+  <div class="wrap">
+    <label class="search" for="q"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Cari jurusan, mata kuliah, atau pekerjaan…" autocomplete="off"></label>
+    <div class="chips" id="f-rumpun" role="group" aria-label="Rumpun">
+      <button class="chip" data-r="all" aria-pressed="true">Semua</button>
+      <button class="chip" data-r="Soshum" aria-pressed="false">Soshum</button>
+      <button class="chip" data-r="Saintek" aria-pressed="false">Saintek</button>
+    </div>
+    <div class="chips" id="f-extra" role="group" aria-label="Filter tambahan">
+      <button class="chip" data-x="wajib" aria-pressed="false">Perlu lanjut profesi</button>
+      <button class="chip" data-x="ebook" aria-pressed="false">Ada e-book</button>
+    </div>
+    <span class="count" id="count" aria-live="polite"></span>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div class="legend">
+    <span><i class="dot d-wajib"></i>Wajib lanjut profesi / lisensi untuk praktik</span>
+    <span><i class="dot d-opsional"></i>Sertifikasi opsional, menambah nilai</span>
+    <span><i class="dot d-tidak"></i>Tanpa lisensi khusus</span>
+  </div>
+  <div class="grid" id="grid"></div>
+  <section class="section" id="banding" aria-labelledby="banding-h">
+    <h2 class="hd" id="banding-h">Bandingkan 2 jurusan</h2>
+    <p class="sub">Tekan "Bandingkan" di dua kartu jurusan, lalu "Lihat perbandingan".</p>
+    <div class="cmp" id="cmp"></div>
+  </section>
+  <section class="section" id="kamus" aria-labelledby="kamus-h">
+    <h2 class="hd" id="kamus-h">Kamus singkatan</h2>
+    <p class="sub">Singkatan yang muncul di halaman ini, dengan kepanjangan dan artinya.</p>
+    <dl class="gloss" id="gloss"></dl>
+  </section>
+</main>
+<div class="tray" id="tray" role="region" aria-label="Pilihan perbandingan"><span id="trayTxt"></span><button class="go" id="trayGo">Lihat perbandingan</button><button class="clr" id="trayClr">Batal</button></div>
+
+<footer class="foot">
+  <div class="wrap cols">
+    <div>
+      <h2>Mau lebih dalam?</h2>
+      <p>Ini baru cuplikan. Di e-book kami bahas mata kuliah per semester, tugas dan proyek, kemampuan yang terbentuk, jenjang karier, contoh kampus, sampai self-assessment "cocok nggak sih buat aku?".</p>
+      <p><a class="btn btn-y" href="https://clicky.id/tahapselanjutnya">Lihat semua e-book →</a></p>
+      <p>Jurusanmu belum ada e-book-nya? Tulis di komentar Instagram <b>@tahap.selanjutnya</b> atau email <b>hello.tahapselanjutnya@gmail.com</b>.</p>
+    </div>
+    <div>
+      <h2>Catatan penting</h2>
+      <p>Gambaran di sini bersifat umum. Nama mata kuliah dan fokus jurusan bisa berbeda di tiap kampus, jadi selalu cek kurikulum di situs resmi kampus tujuanmu. Aturan profesi dirangkum dari peraturan yang berlaku saat dicek (November 2026).</p>
+      <p>Sumber utama:</p>
+      <ul>
+        <li>Statistik Pendidikan Tinggi 2025 (Kemdiktisaintek), via GoodStats</li>
+        <li>Data pendaftar SNBP 2026 (SNPMB), via Databoks</li>
+        <li>PerBAN-PT 13/2024 tentang cakupan LAM</li>
+        <li>UU Advokat, UU Pendidikan &amp; Layanan Psikologi, UU Kesehatan 17/2023, UU Keinsinyuran, UU Arsitek, UU Guru &amp; Dosen</li>
+        <li>Permenkes 13/2025 dan Putusan MK 49/PUU-XXII/2024 (pendidikan profesi tenaga kesehatan)</li>
+        <li>Kurikulum resmi beberapa PTN (ITS, Unesa, Unej, FKM Undip, dll.)</li>
+      </ul>
+      <p>Cek akreditasi prodi: <a href="https://pddikti.kemdiktisaintek.go.id">pddikti.kemdiktisaintek.go.id</a></p>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const ALL = {"majors":[{"id":"manajemen","n":"Manajemen","r":"Soshum","rn":"","e":true,"g":"Belajar cara organisasi atau bisnis berjalan: dari mengatur uang, orang, sampai pemasaran. Jurusan dengan mahasiswa terbanyak di Indonesia, jadi saingannya juga banyak.","mk":["Manajemen Pemasaran","Manajemen Keuangan","Manajemen SDM (Sumber Daya Manusia)","Manajemen Operasi"],"k":["Staf pemasaran atau brand (merek)","Analis keuangan","HR (Human Resources, bagian pengelola karyawan) / rekrutmen","Management trainee (program calon manajer)"],"ps":"opsional","pt":"Tidak ada lisensi wajib. Sertifikasi (mis. di bidang keuangan atau SDM) bisa menambah nilai.","mm":"Manajemen itu jurusan paling gampang dan paling umum.","mf":"Materinya luas, tapi justru karena luas kamu perlu cepat memilih fokus (pemasaran, keuangan, SDM, operasional). Tanpa fokus dan pengalaman, kamu bersaing dengan lulusan yang sangat banyak.","sma":["Ekonomi","Matematika","Bahasa Inggris"],"mirip":[{"n":"Akuntansi","b":"Akuntansi fokus mencatat dan memeriksa laporan keuangan; Manajemen fokus mengambil keputusan bisnis."},{"n":"Administrasi Bisnis","b":"Isinya mirip; biasanya ada di FISIP dan lebih banyak sisi organisasi & kebijakan."}],"alt":["adbis","bisdig","akuntansi"],"tags":["bisnis","orang","angka"]},{"id":"akuntansi","n":"Akuntansi","r":"Soshum","rn":"","e":false,"g":"Belajar mencatat, menyusun, menganalisis, dan memeriksa laporan keuangan. Bahasa angka yang dipakai hampir semua organisasi.","mk":["Akuntansi Keuangan","Akuntansi Biaya","Auditing","Perpajakan"],"k":["Staf akuntansi / keuangan","Auditor (pemeriksa laporan keuangan)","Konsultan pajak","Analis keuangan"],"ps":"opsional","pt":"Lulusan akuntansi belum otomatis akuntan profesional. Ada sebutan CA (Chartered Accountant) dari Ikatan Akuntan Indonesia, dan CPA (Certified Public Accountant) dari Institut Akuntan Publik Indonesia untuk yang ingin mengaudit. Keduanya lewat ujian dan pengalaman kerja.","mm":"Akuntansi itu cuma hitung-hitungan.","mf":"Hitungnya sudah dibantu software. Yang dipelajari adalah standar pelaporan, logika transaksi, audit, dan pajak. Ketelitian dan pemahaman aturan lebih penting daripada jago berhitung.","sma":["Ekonomi (akuntansi)","Matematika"],"mirip":[{"n":"Manajemen","b":"Manajemen mengambil keputusan dari angka; Akuntansi menyusun dan menjamin angkanya benar."},{"n":"Perpajakan","b":"Fokus khusus pada pajak; Akuntansi lebih luas (laporan keuangan, audit, sistem)."}],"alt":["manajemen","ekonomi","si"],"tags":["angka","aturan","bisnis"]},{"id":"ekonomi","n":"Ilmu Ekonomi","r":"Soshum","rn":"","e":true,"g":"Belajar bagaimana orang, pasar, dan negara memakai sumber daya yang terbatas: inflasi, kemiskinan, kebijakan, perdagangan. Bukan jurusan dagang.","mk":["Ekonomi Mikro","Ekonomi Makro","Ekonometrika","Ekonomi Pembangunan"],"k":["Analis / peneliti ekonomi","Bank sentral (Bank Indonesia) & perbankan","Perencana di pemerintahan","Konsultan kebijakan"],"ps":"tidak","pt":"Tidak ada lisensi khusus. Kemampuan olah data jadi nilai jual utama.","mm":"Ilmu Ekonomi sama dengan belajar bisnis atau dagang.","mf":"Ilmu Ekonomi lebih ke analisis dan kebijakan: kenapa harga naik, kenapa ada pengangguran. Banyak matematika, statistik, dan model.","sma":["Ekonomi","Matematika","Sosiologi"],"mirip":[{"n":"Manajemen","b":"Manajemen mengurus satu organisasi; Ilmu Ekonomi menganalisis pasar dan kebijakan satu negara."},{"n":"Statistika","b":"Statistika fokus metode data; Ilmu Ekonomi memakai data untuk menjawab pertanyaan ekonomi."}],"alt":["manajemen","adpub","akuntansi"],"tags":["angka","global","bisnis"]},{"id":"hukum","n":"Ilmu Hukum","r":"Soshum","rn":"","e":true,"g":"Belajar aturan yang mengatur hidup bersama: pidana, perdata, tata negara, bisnis. Banyak membaca, menafsirkan, dan berargumen.","mk":["Pengantar Ilmu Hukum","Hukum Pidana","Hukum Perdata","Hukum Tata Negara"],"k":["Advokat / pengacara","Staf hukum perusahaan (legal officer)","Notaris (lanjut S2)","Hakim / jaksa (seleksi negara)"],"ps":"wajib","pt":"Untuk jadi advokat (pengacara): ikut Pendidikan Khusus Profesi Advokat, lulus Ujian Profesi Advokat, magang minimal 2 tahun, lalu disumpah. Untuk jadi notaris wajib lanjut S2 Kenotariatan.","mm":"Lulus Hukum langsung jadi pengacara.","mf":"Gelar Sarjana Hukum belum cukup. Calon advokat masih harus ikut pendidikan khusus profesi advokat, lulus ujian profesi, dan magang minimal dua tahun di kantor advokat.","sma":["PPKn","Bahasa Indonesia","Sosiologi"],"mirip":[{"n":"Ilmu Politik","b":"Ilmu Politik mempelajari kekuasaan dan pemerintahan; Hukum mempelajari aturan dan cara menerapkannya."},{"n":"Administrasi Publik","b":"Administrasi Publik fokus menjalankan kebijakan; Hukum fokus dasar hukum dan sengketanya."}],"alt":["adpub","hi","sosiologi"],"tags":["aturan","bahasa","orang"]},{"id":"komunikasi","n":"Ilmu Komunikasi","r":"Soshum","rn":"","e":true,"g":"Belajar bagaimana pesan dibuat, disebarkan, dan dipahami: jurnalistik, public relations, periklanan, media digital.","mk":["Pengantar Ilmu Komunikasi","Teori Komunikasi","Riset Komunikasi","Komunikasi Massa"],"k":["Humas / public relations","Jurnalis / editor","Perencana konten & media sosial","Periklanan / komunikasi merek"],"ps":"tidak","pt":"Tidak ada lisensi wajib. Portofolio karya jauh lebih menentukan.","mm":"Anak Komunikasi pasti jago ngomong di depan kamera.","mf":"Banyak pekerjaannya di balik layar: riset audiens, menulis, menyusun strategi, mengukur data kampanye. Ada teori dan metode risetnya juga.","sma":["Bahasa Indonesia","Bahasa Inggris","Sosiologi"],"mirip":[{"n":"DKV","b":"DKV menyampaikan pesan lewat desain visual; Komunikasi lewat strategi pesan, media, dan riset audiens."},{"n":"Psikologi","b":"Psikologi mendalami proses mental individu; Komunikasi fokus pesan dan media."}],"alt":["dkv","sosiologi","bisdig"],"tags":["bahasa","orang","kreatif"]},{"id":"psikologi","n":"Psikologi","r":"Soshum","rn":"Soshum atau Saintek, tergantung kampus","e":true,"g":"Belajar perilaku dan proses mental manusia secara ilmiah: berpikir, merasa, belajar, mengambil keputusan. Lebih banyak data dan riset daripada yang dibayangkan.","mk":["Psikologi Perkembangan","Psikologi Sosial","Statistika","Metodologi Penelitian"],"k":["HR (Human Resources, bagian pengelola karyawan) / rekrutmen","Peneliti","Konselor / staf program","Psikolog (setelah pendidikan profesi)"],"ps":"wajib","pt":"Lulus S1 belum psikolog. Sesuai UU 23/2022, kamu perlu lanjut Pendidikan Profesi Psikologi, lulus uji kompetensi, lalu punya Surat Tanda Registrasi dan Surat Izin Layanan Psikologi.","mm":"Lulus S1 Psikologi langsung bisa buka praktik psikolog.","mf":"Belum bisa. Untuk jadi psikolog kamu perlu pendidikan profesi psikologi setelah S1, lalu lulus uji kompetensi.","sma":["Biologi","Sosiologi","Matematika (statistik)"],"mirip":[{"n":"Bimbingan dan Konseling (BK)","b":"BK fokus praktik pendampingan, terutama di sekolah; Psikologi lebih luas dan berbasis riset."},{"n":"Sosiologi","b":"Sosiologi melihat pola kelompok dan masyarakat; Psikologi fokus individu dan proses mental."}],"alt":["sosiologi","komunikasi","kesmas"],"tags":["orang","sains","rawat"]},{"id":"adpub","n":"Administrasi Publik","r":"Soshum","rn":"","e":false,"g":"Belajar cara pemerintah dan organisasi publik bekerja: membuat kebijakan, mengelola anggaran, dan melayani masyarakat. Nama lainnya Administrasi Negara.","mk":["Kebijakan Publik","Analisis Kebijakan Publik","Manajemen SDM (Sumber Daya Manusia) Sektor Publik","Governansi Digital"],"k":["ASN (Aparatur Sipil Negara, pegawai pemerintah) / pemerintahan","Analis kebijakan","Staf lembaga swadaya masyarakat (NGO) / lembaga internasional","Konsultan sektor publik"],"ps":"tidak","pt":"Tidak ada lisensi khusus.","mm":"Kuliah Administrasi Publik cuma buat jadi PNS (Pegawai Negeri Sipil).","mf":"Jadi ASN memang salah satu jalur, tapi ilmunya juga dipakai di NGO (Non-Governmental Organization, lembaga swadaya masyarakat), lembaga riset kebijakan, konsultan, sampai perusahaan yang berurusan dengan regulasi.","sma":["PPKn","Sosiologi","Ekonomi"],"mirip":[{"n":"Ilmu Pemerintahan","b":"Ilmu Pemerintahan lebih ke politik dan relasi kekuasaan; Administrasi Publik ke manajemen layanan & kebijakan."},{"n":"Administrasi Bisnis","b":"Administrasi Bisnis untuk organisasi swasta; Administrasi Publik untuk sektor pemerintah."}],"alt":["hukum","sosiologi","ekonomi"],"tags":["aturan","orang","global"]},{"id":"adbis","n":"Administrasi Bisnis","r":"Soshum","rn":"","e":false,"g":"Belajar menjalankan bisnis dari sisi administrasi dan manajemen: pemasaran, keuangan, ekspor-impor, kewirausahaan. Mirip Manajemen tapi biasanya ada di FISIP (Fakultas Ilmu Sosial dan Ilmu Politik).","mk":["Pengantar Administrasi Bisnis","Manajemen Pemasaran","Manajemen Keuangan","Bisnis Internasional"],"k":["Staf pemasaran / sales","Staf ekspor-impor","Pengembangan bisnis (business development)","Wirausaha"],"ps":"tidak","pt":"Tidak ada lisensi khusus.","mm":"Administrasi Bisnis itu kerjanya cuma urusan surat dan arsip.","mf":"Bukan administrasi perkantoran. Isinya pemasaran, keuangan, bisnis internasional, dan kewirausahaan, mirip Manajemen.","sma":["Ekonomi","Sosiologi","Bahasa Inggris"],"mirip":[{"n":"Manajemen","b":"Isinya banyak beririsan; Manajemen biasanya di fakultas ekonomi & bisnis dan lebih kuantitatif."},{"n":"Bisnis Digital","b":"Bisnis Digital menambah teknologi dan data; Administrasi Bisnis lebih klasik."}],"alt":["manajemen","bisdig","komunikasi"],"tags":["bisnis","orang","global"]},{"id":"hi","n":"Hubungan Internasional","r":"Soshum","rn":"","e":false,"g":"Belajar hubungan antarnegara dan aktor global: diplomasi, keamanan, ekonomi politik internasional, organisasi internasional.","mk":["Pengantar Ilmu HI","Teori Hubungan Internasional","Ekonomi Politik Internasional","Hukum Internasional"],"k":["Diplomat (lewat CPNS (Calon Pegawai Negeri Sipil) Kemlu)","Staf organisasi internasional / lembaga swadaya masyarakat","Analis politik & risiko","Hubungan internasional perusahaan"],"ps":"tidak","pt":"Tidak ada lisensi. Diplomat direkrut lewat seleksi CPNS Kemlu.","mm":"Kuliah HI pasti jadi diplomat.","mf":"Diplomat direkrut lewat seleksi CPNS Kemlu, dan formasinya juga terbuka untuk jurusan lain seperti Hukum, Ekonomi, dan Komunikasi. Lulusan HI juga banyak bekerja di NGO (Non-Governmental Organization, lembaga swadaya masyarakat), perusahaan, dan media.","sma":["Bahasa Inggris","Sejarah","Sosiologi"],"mirip":[{"n":"Ilmu Politik","b":"Ilmu Politik dominan politik dalam negeri; HI fokus hubungan antarnegara dan isu global."},{"n":"Hukum (Hukum Internasional)","b":"Hukum mempelajari aturannya secara teknis; HI mempelajari politik dan diplomasinya."}],"alt":["hukum","komunikasi","ekonomi"],"tags":["global","bahasa","orang"]},{"id":"sosiologi","n":"Sosiologi","r":"Soshum","rn":"","e":false,"g":"Belajar masyarakat: pola hubungan sosial, kelompok, ketimpangan, perubahan sosial. Banyak turun ke lapangan dan meneliti.","mk":["Pengantar Sosiologi","Teori Sosiologi","Metode Penelitian Sosial","Sosiologi Perkotaan / Pedesaan"],"k":["Peneliti sosial","Staf program lembaga swadaya masyarakat (NGO)","Pemberdayaan masyarakat / program sosial perusahaan (CSR)","Analis riset pasar & opini"],"ps":"tidak","pt":"Tidak ada lisensi khusus.","mm":"Sosiologi itu cuma teori dan hafalan tokoh.","mf":"Teorinya memang banyak, tapi intinya meneliti masyarakat: wawancara, survei, observasi lapangan. Kemampuan riset ini yang dipakai di dunia kerja.","sma":["Sosiologi","Bahasa Indonesia","Geografi"],"mirip":[{"n":"Antropologi","b":"Antropologi mendalami budaya lewat tinggal dan mengamati langsung; Sosiologi lebih ke struktur dan pola masyarakat."},{"n":"Psikologi","b":"Psikologi fokus individu; Sosiologi fokus kelompok dan masyarakat."}],"alt":["psikologi","adpub","komunikasi"],"tags":["orang","bahasa","alam"]},{"id":"pgsd","n":"PGSD","r":"Soshum","rn":"","e":false,"g":"Pendidikan Guru Sekolah Dasar: belajar mengajar semua mata pelajaran SD dan memahami cara belajar anak.","mk":["Psikologi Perkembangan Anak","Pembelajaran Matematika SD","Pembelajaran Bahasa Indonesia SD","Asesmen Pembelajaran"],"k":["Guru SD","Pengembang materi ajar","Tutor / bimbel","Pengelola lembaga pendidikan"],"ps":"wajib","pt":"Guru profesional wajib punya sertifikat pendidik, yang didapat lewat Pendidikan Profesi Guru (PPG) setelah S1.","mm":"Lulus PGSD langsung jadi guru bersertifikat.","mf":"Gelar S1 belum cukup. Untuk jadi guru profesional kamu perlu sertifikat pendidik, yang didapat lewat PPG setelah lulus.","sma":["Bahasa Indonesia","Matematika","semua mapel dasar"],"mirip":[{"n":"PG-PAUD","b":"PG-PAUD untuk anak usia dini (TK/PAUD); PGSD untuk murid SD kelas 1–6."},{"n":"Psikologi","b":"Psikologi mempelajari perkembangan anak secara riset; PGSD menyiapkan kamu mengajar di kelas."}],"alt":["pbi","psikologi","sosiologi"],"tags":["ajar","orang","bahasa"]},{"id":"pbi","n":"Pendidikan Bahasa Inggris","r":"Soshum","rn":"","e":false,"g":"Belajar bahasa Inggris sekaligus cara mengajarkannya: tata bahasa, linguistik, metode pengajaran, dan praktik mengajar.","mk":["Teaching English as a Foreign Language","Linguistik","Curriculum & Material Development","Microteaching"],"k":["Guru bahasa Inggris","Pengajar kursus","Penerjemah","Pengembang materi aplikasi belajar (edtech)"],"ps":"wajib","pt":"Untuk jadi guru profesional di sekolah wajib sertifikat pendidik lewat PPG (Pendidikan Profesi Guru). Untuk kursus atau penerjemah tidak wajib.","mm":"Pendidikan Bahasa Inggris dan Sastra Inggris itu sama saja.","mf":"Beda fokus. Pendidikan Bahasa Inggris menyiapkan kamu mengajar; Sastra Inggris lebih ke linguistik, sastra, dan budaya.","sma":["Bahasa Inggris","Bahasa Indonesia"],"mirip":[{"n":"Sastra Inggris","b":"Sastra Inggris fokus linguistik, sastra, budaya; Pendidikan Bahasa Inggris fokus cara mengajar."},{"n":"PGSD","b":"PGSD mengajar semua mapel SD; PBI mengajar bahasa Inggris di berbagai jenjang."}],"alt":["sasing","pgsd","komunikasi"],"tags":["ajar","bahasa","orang"]},{"id":"sasing","n":"Sastra Inggris","r":"Soshum","rn":"","e":false,"g":"Belajar bahasa, sastra, dan budaya berbahasa Inggris: linguistik, analisis karya, penerjemahan.","mk":["Linguistik","Introduction to Literature","Translation","Cultural Studies"],"k":["Penerjemah","Penulis konten / editor","Staf hubungan internasional perusahaan","Diplomat (formasi bahasa di Kemlu)"],"ps":"opsional","pt":"Tidak ada lisensi wajib. Sertifikasi penerjemah bisa menambah nilai.","mm":"Sastra Inggris cuma belajar ngomong bahasa Inggris.","mf":"Kamu diharapkan sudah cukup bisa berbahasa Inggris. Yang dipelajari adalah analisis bahasa (linguistik), karya sastra, dan budaya.","sma":["Bahasa Inggris","Bahasa Indonesia","Sejarah"],"mirip":[{"n":"Pendidikan Bahasa Inggris","b":"PBI menyiapkan guru; Sastra Inggris menyiapkan ahli bahasa, penerjemah, penulis."},{"n":"Ilmu Komunikasi","b":"Komunikasi fokus media & strategi pesan; Sastra Inggris fokus bahasa dan teks."}],"alt":["pbi","komunikasi","hi"],"tags":["bahasa","kreatif","global"]},{"id":"bisdig","n":"Bisnis Digital","r":"Soshum","rn":"","e":false,"g":"Gabungan ilmu bisnis dan teknologi: pemasaran digital, data, e-commerce, dan cara membangun usaha berbasis teknologi.","mk":["Pengantar Bisnis","Design Thinking","Pemrograman untuk Bisnis","Pemasaran Digital"],"k":["Pemasar digital (digital marketer)","Analis produk / bisnis","Spesialis toko online (e-commerce)","Pendiri startup (perusahaan rintisan)"],"ps":"tidak","pt":"Tidak ada lisensi khusus.","mm":"Bisnis Digital itu jurusan buat jualan online.","mf":"Isinya lebih luas: manajemen, keuangan, data, sedikit pemrograman, dan strategi produk digital. Jualan online hanya sebagian kecil.","sma":["Ekonomi","Matematika","Informatika"],"mirip":[{"n":"Sistem Informasi","b":"SI lebih teknis merancang sistem; Bisnis Digital lebih ke strategi bisnis dan pemasaran digital."},{"n":"Manajemen","b":"Manajemen umum untuk semua bisnis; Bisnis Digital khusus bisnis berbasis teknologi."}],"alt":["si","manajemen","adbis"],"tags":["bisnis","tekno","kreatif"]},{"id":"dkv","n":"Desain Komunikasi Visual","r":"Soshum","rn":"Bidang seni & desain; rumpunnya beda-beda per kampus","e":false,"g":"Belajar menyampaikan pesan lewat visual: tipografi, branding, ilustrasi, fotografi, video, sampai desain antarmuka.","mk":["Nirmana / Dasar Desain","Tipografi","Fotografi","Branding"],"k":["Desainer grafis","Desainer identitas merek / visual","Ilustrator","Desainer tampilan aplikasi (UI) / desainer animasi grafis"],"ps":"tidak","pt":"Tidak ada lisensi. Portofolio adalah 'ijazah' yang paling dilihat.","mm":"Masuk DKV harus sudah jago gambar.","mf":"Gambar membantu, tapi intinya memecahkan masalah komunikasi: riset audiens, konsep, lalu eksekusi visual. Ada juga riset desain, copywriting, dan manajemen desain.","sma":["Seni Budaya","Bahasa Indonesia","Informatika"],"mirip":[{"n":"Desain Interior","b":"Desain Interior merancang ruang; DKV merancang pesan visual (logo, poster, konten, aplikasi)."},{"n":"Ilmu Komunikasi","b":"Komunikasi menyusun strategi pesan; DKV mengeksekusinya secara visual."}],"alt":["komunikasi","arsitektur","bisdig"],"tags":["kreatif","tekno","orang"]},{"id":"kedokteran","n":"Kedokteran","r":"Saintek","rn":"","e":true,"g":"Belajar tubuh manusia, penyakit, dan cara menangani pasien. Salah satu jurusan paling diminati, dengan jalur pendidikan paling panjang.","mk":["Anatomi","Fisiologi","Farmakologi","Patologi"],"k":["Dokter umum","Dokter spesialis (lanjut)","Peneliti biomedis","Dosen"],"ps":"wajib","pt":"Lulus S1 dapat gelar S.Ked (Sarjana Kedokteran), belum dokter. Lanjut koas (kepaniteraan klinik, praktik di rumah sakit) di rumah sakit, lulus uji kompetensi nasional, disumpah, lalu internsip (masa kerja terbimbing) sebelum praktik mandiri.","mm":"Lulus S1 Kedokteran sudah jadi dokter.","mf":"Gelar S.Ked baru setengah jalan. Kamu masih harus koas di rumah sakit, lulus uji kompetensi nasional, disumpah, lalu menjalani internsip (masa kerja terbimbing setelah lulus) sebelum boleh praktik mandiri.","sma":["Biologi","Kimia","Fisika"],"mirip":[{"n":"Kesehatan Masyarakat","b":"Kesmas menjaga kesehatan satu populasi; Kedokteran menangani pasien satu per satu."},{"n":"Farmasi","b":"Farmasi fokus obat; Kedokteran fokus diagnosis dan terapi pasien."}],"alt":["kg","farmasi","keperawatan"],"tags":["rawat","sains","orang"]},{"id":"kg","n":"Kedokteran Gigi","r":"Saintek","rn":"","e":false,"g":"Belajar kesehatan gigi dan mulut: dari anatomi, bahan kedokteran gigi, sampai tindakan klinis ke pasien.","mk":["Anatomi Gigi","Ilmu Bahan Kedokteran Gigi","Oral Biologi","Keterampilan Klinis"],"k":["Dokter gigi","Dokter gigi spesialis (lanjut)","Peneliti","Dosen"],"ps":"wajib","pt":"Lulus S1 dapat gelar S.K.G (Sarjana Kedokteran Gigi), belum dokter gigi. Lanjut koas (kepaniteraan klinik, praktik di rumah sakit), lulus uji kompetensi nasional, lalu internsip (masa kerja terbimbing) dan mengurus izin praktik.","mm":"Lulus S1 Kedokteran Gigi langsung buka praktik.","mf":"Belum. Sarjana Kedokteran Gigi harus lanjut koas, lulus uji kompetensi nasional, dan menjalani internsip (masa kerja terbimbing setelah lulus) dulu.","sma":["Biologi","Kimia","Fisika"],"mirip":[{"n":"Kedokteran","b":"Kedokteran menangani seluruh tubuh; Kedokteran Gigi khusus gigi dan mulut, dengan banyak keterampilan tangan."},{"n":"Terapis Gigi (vokasi)","b":"Jalur vokasi untuk perawatan dasar gigi; bukan dokter gigi."}],"alt":["kedokteran","farmasi","keperawatan"],"tags":["rawat","sains","kreatif"]},{"id":"farmasi","n":"Farmasi","r":"Saintek","rn":"","e":false,"g":"Belajar obat dari hulu ke hilir: bahan, cara membuat, cara kerja di tubuh, sampai pelayanan ke pasien.","mk":["Kimia Farmasi","Farmakologi","Teknologi Sediaan Farmasi","Farmasi Klinis"],"k":["Apoteker (setelah profesi)","Industri farmasi (produksi, pengendalian mutu, riset produk)","Pengurus izin & regulasi obat (regulatory affairs)","Perwakilan medis perusahaan farmasi (medical representative)"],"ps":"wajib","pt":"Lulus S1 dapat gelar S.Farm (Sarjana Farmasi), belum apoteker. Lanjut Program Profesi Apoteker (±1 tahun), lulus uji kompetensi nasional, lalu mengurus STR (Surat Tanda Registrasi).","mm":"Kuliah Farmasi cuma belajar jaga apotek.","mf":"Apotek hanya satu jalur. Farmasi juga bekerja di industri obat, laboratorium mutu, riset, dan regulasi. Untuk jadi apoteker pun harus lanjut profesi dulu.","sma":["Kimia","Biologi","Matematika"],"mirip":[{"n":"Kimia","b":"Kimia meneliti zat secara umum; Farmasi khusus obat, dari pembuatan sampai pemakaian di pasien."},{"n":"Kedokteran","b":"Dokter meresepkan; apoteker menjamin obatnya tepat, aman, dan bermutu."}],"alt":["kedokteran","tekkim","gizi"],"tags":["sains","rawat","angka"]},{"id":"keperawatan","n":"Ilmu Keperawatan","r":"Saintek","rn":"","e":false,"g":"Belajar merawat pasien secara menyeluruh: fisik, mental, dan sosial, di rumah sakit maupun masyarakat.","mk":["Keperawatan Dasar","Keperawatan Medikal Bedah","Keperawatan Anak & Maternitas","Keperawatan Jiwa"],"k":["Perawat (setelah Ners)","Perawat komunitas / sekolah","Perawat di luar negeri","Pendidik & peneliti keperawatan"],"ps":"wajib","pt":"Lulusan S1 (S.Kep, Sarjana Keperawatan) wajib lanjut Profesi Ners dan lulus uji kompetensi untuk menjadi perawat profesional.","mm":"Perawat itu cuma asisten dokter.","mf":"Perawat punya ilmu dan kewenangan sendiri: asuhan keperawatan. Pendidikannya pun bertahap, S1 lalu Profesi Ners dan uji kompetensi.","sma":["Biologi","Kimia"],"mirip":[{"n":"Kebidanan","b":"Kebidanan fokus ibu hamil, persalinan, bayi; Keperawatan merawat semua kelompok pasien."},{"n":"Kedokteran","b":"Dokter mendiagnosis dan mengobati; perawat memberi asuhan keperawatan yang menyeluruh."}],"alt":["kesmas","gizi","kedokteran"],"tags":["rawat","orang","sains"]},{"id":"kesmas","n":"Kesehatan Masyarakat","r":"Saintek","rn":"","e":false,"g":"Belajar menjaga kesehatan satu populasi, bukan satu pasien: mencegah penyakit, mengolah data kesehatan, membuat program dan kebijakan.","mk":["Dasar Epidemiologi","Biostatistik","Promosi Kesehatan","Administrasi & Kebijakan Kesehatan"],"k":["Epidemiolog / analis data kesehatan","Promosi kesehatan","Ahli K3 (Keselamatan dan Kesehatan Kerja)","Manajemen rumah sakit / asuransi"],"ps":"opsional","pt":"Banyak lulusan langsung bekerja dengan gelar S1, dan sertifikasi seperti ahli K3 menambah nilai. Catatan: UU Kesehatan 17/2023 mewajibkan pendidikan profesi bagi sarjana kesehatan yang ingin praktik profesi, jadi pantau aturan turunannya untuk Kesmas.","mm":"Kesmas itu belajar jadi dokter versi lain.","mf":"Kesmas tidak mengobati pasien satu per satu. Fokusnya mencegah penyakit di tingkat masyarakat lewat data, program, dan kebijakan.","sma":["Biologi","Matematika (statistik)","Sosiologi"],"mirip":[{"n":"Kedokteran","b":"Kedokteran mengobati individu; Kesmas mencegah penyakit di masyarakat."},{"n":"Gizi","b":"Gizi fokus makanan dan diet; Kesmas lebih luas (penyakit, lingkungan, kebijakan)."}],"alt":["gizi","keperawatan","sosiologi"],"tags":["rawat","angka","orang"]},{"id":"gizi","n":"Gizi","r":"Saintek","rn":"","e":false,"g":"Belajar hubungan makanan dan kesehatan: kebutuhan gizi, diet untuk penyakit, gizi masyarakat, dan penyelenggaraan makanan.","mk":["Ilmu Gizi Dasar","Biokimia Gizi","Dietetika","Gizi Masyarakat"],"k":["Dietisien / tenaga gizi (setelah profesi)","Penyelenggaraan makanan (RS, katering) / industri pangan","Edukator gizi","Program gizi pemerintah"],"ps":"wajib","pt":"Untuk mahasiswa yang masuk setelah UU Kesehatan 17/2023 berlaku, gelar S1 saja belum bisa dipakai praktik. Kamu perlu lanjut pendidikan profesi (dietisien), lalu STR (Surat Tanda Registrasi, bukti terdaftar resmi sebagai tenaga kesehatan/psikolog) dan izin praktik.","mm":"Ahli gizi cuma ngasih saran diet buat kurus.","mf":"Gizi menangani diet pasien penyakit, gizi anak dan ibu, program gizi masyarakat, sampai mengatur makanan di rumah sakit dan industri.","sma":["Biologi","Kimia"],"mirip":[{"n":"Teknologi Pangan","b":"Teknologi Pangan mengolah dan menjamin mutu makanan; Gizi melihat dampaknya pada kesehatan tubuh."},{"n":"Kesehatan Masyarakat","b":"Kesmas lebih luas; Gizi khusus nutrisi dan diet."}],"alt":["kesmas","farmasi","keperawatan"],"tags":["rawat","sains","orang"]},{"id":"informatika","n":"Teknik Informatika","r":"Saintek","rn":"","e":true,"g":"Belajar ilmu komputasi: algoritma, pemrograman, struktur data, sampai kecerdasan buatan dan keamanan siber.","mk":["Algoritma & Pemrograman","Struktur Data","Basis Data","Matematika Diskrit"],"k":["Software engineer (pembuat perangkat lunak)","Ahli data & kecerdasan buatan (data scientist / AI engineer)","Keamanan siber (cybersecurity)","DevOps / cloud engineer (pengelola server & layanan cloud)"],"ps":"opsional","pt":"Tidak ada lisensi wajib. Sertifikasi industri (cloud, keamanan) bisa menambah nilai.","mm":"Informatika itu kerjanya cuma ngoding.","mf":"Ngoding itu alat. Yang dipelajari adalah cara berpikir komputasi: matematika, logika, algoritma, dan desain sistem. Banyak lulusan juga jadi analis data atau product.","sma":["Matematika","Informatika","Fisika"],"mirip":[{"n":"Sistem Informasi","b":"SI menerapkan teknologi untuk bisnis; Informatika mendalami cara kerja komputasi."},{"n":"Teknik Komputer","b":"Teknik Komputer lebih ke perangkat keras dan sistem tertanam; Informatika ke perangkat lunak dan algoritma."}],"alt":["si","elektro","bisdig"],"tags":["tekno","angka","sains"]},{"id":"si","n":"Sistem Informasi","r":"Saintek","rn":"","e":false,"g":"Jembatan antara teknologi dan bisnis: merancang dan mengelola sistem informasi supaya organisasi bekerja lebih baik.","mk":["Analisis & Perancangan Sistem","Basis Data","Manajemen Proses Bisnis","Tata Kelola TI (Teknologi Informasi)"],"k":["Analis sistem","Analis bisnis","Analis data","Konsultan TI / manajer proyek"],"ps":"opsional","pt":"Tidak ada lisensi wajib. Sertifikasi (mis. manajemen proyek) bisa menambah nilai.","mm":"Sistem Informasi itu Informatika versi gampang.","mf":"Fokusnya berbeda. Informatika ke dalam (cara kerja komputasi), Sistem Informasi ke luar: bagaimana teknologi dipakai menyelesaikan masalah bisnis.","sma":["Matematika","Informatika","Ekonomi"],"mirip":[{"n":"Teknik Informatika","b":"Informatika ke dalam (algoritma, sistem); SI ke luar (memecahkan masalah bisnis dengan teknologi)."},{"n":"Bisnis Digital","b":"Bisnis Digital lebih ke strategi bisnis; SI lebih ke merancang sistemnya."}],"alt":["informatika","bisdig","industri"],"tags":["tekno","bisnis","angka"]},{"id":"sipil","n":"Teknik Sipil","r":"Saintek","rn":"","e":false,"g":"Belajar merencanakan dan membangun infrastruktur: gedung, jalan, jembatan, bendungan, sistem air.","mk":["Mekanika Rekayasa","Mekanika Tanah","Struktur Beton","Hidrologi"],"k":["Insinyur struktur (structural engineer)","Insinyur lapangan / proyek","Konsultan perencana","Quantity surveyor (penghitung biaya & volume proyek)"],"ps":"wajib","pt":"Surat Tanda Registrasi Insinyur (STRI) dari Persatuan Insinyur Indonesia wajib bila kamu berpraktik sebagai insinyur. Gelar Ir. (Insinyur) didapat lewat Program Profesi Insinyur. Banyak lulusan memulai karier dulu sebelum mengurus STRI.","mm":"Teknik Sipil kerjanya cuma di lapangan panas-panasan.","mf":"Ada kerja lapangan, tapi banyak juga di kantor: menghitung struktur, merancang, mengelola biaya dan jadwal proyek.","sma":["Matematika","Fisika"],"mirip":[{"n":"Arsitektur","b":"Arsitek merancang bentuk dan fungsi ruang; insinyur sipil memastikan bangunannya kuat dan bisa dibangun."},{"n":"Perencanaan Wilayah & Kota","b":"PWK merencanakan tata ruang kota; Sipil membangun infrastrukturnya."}],"alt":["arsitektur","mesin","industri"],"tags":["bangun","angka","alam"]},{"id":"elektro","n":"Teknik Elektro","r":"Saintek","rn":"","e":false,"g":"Belajar listrik dan elektronika: dari pembangkit dan jaringan listrik, elektronika, telekomunikasi, sampai sistem kendali.","mk":["Rangkaian Listrik","Elektronika","Sistem Kendali","Sistem Tenaga Listrik"],"k":["Insinyur listrik (electrical engineer)","Insinyur telekomunikasi","Insinyur perangkat pintar (embedded / IoT)","Insinyur energi terbarukan"],"ps":"wajib","pt":"Surat Tanda Registrasi Insinyur (STRI) dari Persatuan Insinyur Indonesia wajib bila kamu berpraktik sebagai insinyur. Gelar Ir. (Insinyur) didapat lewat Program Profesi Insinyur. Banyak lulusan memulai karier dulu sebelum mengurus STRI.","mm":"Teknik Elektro itu belajar benerin listrik rumah.","mf":"Cakupannya jauh lebih luas: pembangkit listrik, chip dan elektronika, telekomunikasi, robotika, sampai energi terbarukan. Matematika dan fisikanya cukup berat.","sma":["Fisika","Matematika"],"mirip":[{"n":"Teknik Komputer","b":"Teknik Komputer fokus perangkat komputer dan sistem tertanam; Elektro lebih luas (energi, telekomunikasi, kendali)."},{"n":"Teknik Informatika","b":"Informatika fokus perangkat lunak; Elektro fokus perangkat keras dan listrik."}],"alt":["informatika","mesin","sipil"],"tags":["bangun","sains","tekno"]},{"id":"mesin","n":"Teknik Mesin","r":"Saintek","rn":"","e":false,"g":"Belajar merancang, membuat, dan merawat mesin serta sistem mekanis: otomotif, energi, manufaktur, pesawat.","mk":["Mekanika Teknik","Termodinamika","Mekanika Fluida","Perancangan Elemen Mesin"],"k":["Insinyur perancang (design engineer)","Insinyur perawatan mesin (maintenance)","Insinyur manufaktur","Insinyur energi / minyak & gas"],"ps":"wajib","pt":"Surat Tanda Registrasi Insinyur (STRI) dari Persatuan Insinyur Indonesia wajib bila kamu berpraktik sebagai insinyur. Gelar Ir. (Insinyur) didapat lewat Program Profesi Insinyur. Banyak lulusan memulai karier dulu sebelum mengurus STRI.","mm":"Teknik Mesin itu kerja bengkel.","mf":"Yang dipelajari adalah merancang dan menghitung: kekuatan bahan, aliran panas dan fluida, desain dengan software. Bengkel hanya bagian praktikum.","sma":["Fisika","Matematika"],"mirip":[{"n":"Teknik Industri","b":"Teknik Industri merancang sistem kerja yang efisien; Teknik Mesin merancang mesinnya."},{"n":"Teknik Elektro","b":"Elektro fokus listrik dan elektronik; Mesin fokus gerak, panas, dan material."}],"alt":["elektro","industri","tekkim"],"tags":["bangun","sains","angka"]},{"id":"industri","n":"Teknik Industri","r":"Saintek","rn":"","e":true,"g":"Belajar membuat sistem kerja lebih efisien: produksi, logistik, kualitas, dan pengambilan keputusan berbasis data.","mk":["Riset Operasi","Statistika Industri","Perencanaan & Pengendalian Produksi","Ergonomi"],"k":["Insinyur produksi / proses","Rantai pasok (supply chain) & logistik","Insinyur mutu (quality engineer)","Analis bisnis / data"],"ps":"wajib","pt":"Surat Tanda Registrasi Insinyur (STRI) dari Persatuan Insinyur Indonesia wajib bila kamu berpraktik sebagai insinyur. Gelar Ir. (Insinyur) didapat lewat Program Profesi Insinyur. Banyak lulusan memulai karier dulu sebelum mengurus STRI.","mm":"Teknik Industri cuma buat kerja di pabrik.","mf":"Ilmunya soal efisiensi sistem, jadi dipakai juga di logistik, bank, e-commerce, rumah sakit, dan konsultan.","sma":["Matematika","Fisika","Ekonomi"],"mirip":[{"n":"Manajemen","b":"Manajemen dari sisi bisnis; Teknik Industri dari sisi rekayasa sistem dan optimasi berbasis matematika."},{"n":"Teknik Mesin","b":"Mesin merancang alat; Industri merancang cara kerja pabrik dan rantai pasoknya."}],"alt":["manajemen","si","mesin"],"tags":["angka","bisnis","bangun"]},{"id":"tekkim","n":"Teknik Kimia","r":"Saintek","rn":"","e":false,"g":"Belajar mengubah bahan mentah jadi produk dalam skala besar: pabrik pupuk, minyak, makanan, farmasi, energi.","mk":["Neraca Massa & Energi","Termodinamika Teknik Kimia","Operasi Teknik Kimia","Perancangan Pabrik"],"k":["Insinyur proses (process engineer)","Insinyur minyak, gas & petrokimia","Insinyur industri pangan","Insinyur lingkungan / energi"],"ps":"wajib","pt":"Surat Tanda Registrasi Insinyur (STRI) dari Persatuan Insinyur Indonesia wajib bila kamu berpraktik sebagai insinyur. Gelar Ir. (Insinyur) didapat lewat Program Profesi Insinyur. Banyak lulusan memulai karier dulu sebelum mengurus STRI.","mm":"Teknik Kimia sama dengan jurusan Kimia.","mf":"Beda. Kimia (MIPA) meneliti reaksi di lab. Teknik Kimia merancang proses supaya reaksi itu bisa jalan aman dan efisien di pabrik besar.","sma":["Kimia","Matematika","Fisika"],"mirip":[{"n":"Kimia (MIPA)","b":"Kimia meneliti reaksi di laboratorium; Teknik Kimia merancang prosesnya di skala pabrik."},{"n":"Farmasi","b":"Farmasi khusus obat; Teknik Kimia untuk semua industri proses."}],"alt":["farmasi","mesin","industri"],"tags":["sains","bangun","angka"]},{"id":"arsitektur","n":"Arsitektur","r":"Saintek","rn":"","e":false,"g":"Belajar merancang ruang dan bangunan yang indah, aman, dan nyaman dipakai: dari rumah sampai kawasan kota.","mk":["Studio Perancangan Arsitektur","Struktur & Konstruksi Bangunan","Sejarah & Teori Arsitektur","Arsitektur Lingkungan"],"k":["Arsitek (setelah registrasi)","Desainer interior","Perencana kota","Drafter (juru gambar teknik) / spesialis BIM (Building Information Modeling, pemodelan bangunan 3D)"],"ps":"wajib","pt":"Untuk praktik sebagai arsitek wajib punya Surat Tanda Registrasi Arsitek. Jalur umumnya: Pendidikan Profesi Arsitek, magang minimal 2 tahun, lalu uji kompetensi (UU 6/2017).","mm":"Lulus Arsitektur langsung jadi arsitek.","mf":"Untuk dapat Surat Tanda Registrasi Arsitek, lulusan umumnya menempuh Pendidikan Profesi Arsitek, magang minimal 2 tahun, dan lulus uji kompetensi.","sma":["Matematika","Fisika","Seni Budaya"],"mirip":[{"n":"Teknik Sipil","b":"Sipil menghitung kekuatan struktur; Arsitektur merancang ruang, bentuk, dan pengalaman penggunanya."},{"n":"Desain Interior","b":"Interior fokus ruang dalam; Arsitektur merancang bangunan secara utuh."}],"alt":["sipil","dkv","industri"],"tags":["kreatif","bangun","angka"]},{"id":"agrotek","n":"Agroteknologi","r":"Saintek","rn":"","e":false,"g":"Belajar ilmu dan teknologi budidaya tanaman: tanah, pemuliaan, hama-penyakit, sampai pertanian modern dan berkelanjutan.","mk":["Dasar Ilmu Tanah","Agroklimatologi","Pemuliaan Tanaman","Perlindungan Tanaman"],"k":["Agronom (ahli budidaya) di perkebunan","Peneliti tanaman","Penyuluh / konsultan pertanian","Wirausaha pertanian / pertanian berbasis teknologi"],"ps":"tidak","pt":"Tidak ada lisensi khusus untuk lulusan S1.","mm":"Agroteknologi itu belajar mencangkul.","mf":"Banyak kerja laboratorium dan data: analisis tanah, genetika tanaman, sensor dan teknologi pertanian presisi.","sma":["Biologi","Kimia","Geografi"],"mirip":[{"n":"Agribisnis","b":"Agribisnis fokus bisnis dan pemasaran hasil pertanian; Agroteknologi fokus cara menanamnya."},{"n":"Biologi","b":"Biologi mempelajari makhluk hidup secara umum; Agroteknologi menerapkannya untuk tanaman budidaya."}],"alt":["gizi","kesmas","tekkim"],"tags":["alam","sains","bisnis"]}],"glossary":[["ASN","Aparatur Sipil Negara, pegawai pemerintah"],["BIM","Building Information Modeling, pemodelan bangunan 3D"],["CA","Chartered Accountant, sebutan akuntan profesional bersertifikat"],["CPA","Certified Public Accountant, akuntan publik yang boleh mengaudit"],["CPNS","Calon Pegawai Negeri Sipil"],["CSR","Corporate Social Responsibility, program sosial perusahaan"],["FISIP","Fakultas Ilmu Sosial dan Ilmu Politik"],["HR","Human Resources, bagian pengelola karyawan"],["internsip","masa kerja terbimbing setelah lulus"],["Ir.","Insinyur"],["K3","Keselamatan dan Kesehatan Kerja"],["koas","kepaniteraan klinik, praktik di rumah sakit"],["MIPA","Matematika dan Ilmu Pengetahuan Alam"],["NGO","Non-Governmental Organization, lembaga swadaya masyarakat"],["PNS","Pegawai Negeri Sipil"],["PPG","Pendidikan Profesi Guru"],["S.Farm","Sarjana Farmasi"],["S.K.G","Sarjana Kedokteran Gigi"],["S.Ked","Sarjana Kedokteran"],["S.Kep","Sarjana Keperawatan"],["SDM","Sumber Daya Manusia"],["STR","Surat Tanda Registrasi, bukti terdaftar resmi sebagai tenaga kesehatan/psikolog"],["STRI","Surat Tanda Registrasi Insinyur"],["TI","Teknologi Informasi"],["UI","User Interface, tampilan aplikasi/website"]],"quiz":[{"q":"Di sekolah, kamu paling menikmati pelajaran apa?","a":[["Matematika atau Fisika",["angka","bangun"]],["Biologi atau Kimia",["sains","rawat"]],["Bahasa, Sosiologi, atau Sejarah",["bahasa","orang"]],["Ekonomi",["bisnis","angka"]]]},{"q":"Kalau ada tugas kelompok, kamu biasanya jadi…","a":[["Yang menghitung dan menganalisis data",["angka","tekno"]],["Yang mendesain atau bikin presentasinya menarik",["kreatif"]],["Yang menulis dan merangkum",["bahasa","aturan"]],["Yang mengatur pembagian tugas dan ngobrol dengan semua orang",["orang","bisnis"]]]},{"q":"Kegiatan mana yang paling bikin kamu lupa waktu?","a":[["Ngulik aplikasi, game, atau gadget",["tekno"]],["Menggambar, desain, foto, atau video",["kreatif"]],["Membaca berita, debat, atau diskusi isu",["global","aturan"]],["Membantu atau mengajari orang lain",["ajar","rawat","orang"]]]},{"q":"Kamu lebih nyaman bekerja…","a":[["Di laboratorium atau dengan alat",["sains","bangun"]],["Di depan laptop dengan data",["angka","tekno"]],["Bertemu dan melayani banyak orang",["orang","rawat"]],["Di lapangan atau alam terbuka",["alam","bangun"]]]},{"q":"Masalah apa yang paling ingin kamu bantu selesaikan?","a":[["Kesehatan orang di sekitarku",["rawat","sains"]],["Keadilan, aturan, dan kebijakan",["aturan","global"]],["Bisnis, ekonomi, dan lapangan kerja",["bisnis","angka"]],["Lingkungan, pangan, dan infrastruktur",["alam","bangun"]]]},{"q":"Seberapa siap kamu dengan kuliah yang panjang sampai bisa praktik (misalnya lanjut profesi)?","a":[["Siap, asal sesuai cita-cita",["rawat","aturan"]],["Lebih suka bisa langsung kerja setelah S1",["bisnis","tekno","kreatif"]],["Belum tahu, tergantung jurusannya",[]]]},{"q":"Hasil kerja seperti apa yang paling bikin kamu bangga?","a":[["Sesuatu yang berdiri atau berfungsi (bangunan, mesin, aplikasi)",["bangun","tekno"]],["Karya yang dilihat banyak orang",["kreatif","bahasa"]],["Orang yang terbantu atau berubah",["orang","ajar","rawat"]],["Keputusan atau analisis yang terbukti tepat",["angka","global"]]]}]}; const D = ALL.majors; const BYID = Object.fromEntries(D.map(d=>[d.id,d]));
+const EBOOK_URL = "https://clicky.id/tahapselanjutnya";
+const PROF = {wajib:"Wajib lanjut profesi / lisensi", opsional:"Sertifikasi opsional", tidak:"Tanpa lisensi khusus"};
+const st = {r:"all", x:new Set(), q:""};
+let sel = [];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+$("stats").innerHTML =
+  `<span class="stat"><b>${D.length}</b>jurusan</span>` +
+  `<span class="stat"><b>${D.filter(d=>d.r==="Soshum").length}</b>Soshum</span>` +
+  `<span class="stat"><b>${D.filter(d=>d.r==="Saintek").length}</b>Saintek</span>` +
+  `<span class="stat"><b>${D.filter(d=>d.ps==="wajib").length}</b>perlu lanjut profesi</span>`;
+
+function card(d){
+  const cta = d.e
+    ? `<span class="more">Bahasan lengkapnya ada di e-book</span><a class="btn btn-y" href="${EBOOK_URL}">Baca e-book →</a>`
+    : `<span class="more">E-book jurusan ini segera hadir</span><a class="btn btn-o" href="https://www.instagram.com/tahap.selanjutnya/">Request di IG</a>`;
+  return `<article class="card" id="${d.id}">
+    <div class="card-top">
+      <div>
+        <h2>${esc(d.n)}</h2>
+        <div class="tags"><span class="tag t-${d.r.toLowerCase()}">${d.r}</span>${d.e?'<span class="tag t-ebook">★ Ada e-book</span>':''}</div>
+        ${d.rn?`<div class="rn">${esc(d.rn)}</div>`:''}
+      </div>
+      <div class="topbtns"><button class="cmp-btn" data-cmp="${d.id}" aria-pressed="${sel.includes(d.id)}">Bandingkan</button><button class="share" data-share="${d.id}" aria-label="Salin link ${esc(d.n)}">Salin link</button></div>
+    </div>
+    <p class="desc">${esc(d.g)}</p>
+    <div class="sec"><h3>Sekilas yang dipelajari</h3><ul class="mk">${d.mk.map(m=>`<li>${esc(m)}</li>`).join("")}</ul></div>
+    <div class="sec"><h3>Bisa kerja jadi</h3><ul class="kr">${d.k.map(k=>`<li>${esc(k)}</li>`).join("")}</ul></div>
+    <div class="prof p-${d.ps}"><i class="dot d-${d.ps}"></i><div><b>${PROF[d.ps]}</b>${esc(d.pt)}</div></div>
+    <div class="myth"><p class="m">${esc(d.mm)}</p><p class="f">${esc(d.mf)}</p></div>
+    <div class="sec"><h3>Pelajaran SMA yang membantu</h3><ul class="sma">${d.sma.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div>
+    <div class="sec"><h3>Mirip tapi beda</h3><ul class="mirip">${d.mirip.map(m=>`<li><b>vs ${esc(m.n)}</b>${esc(m.b)}</li>`).join("")}</ul></div>
+    <div class="sec"><h3>Jurusan alternatif</h3><div class="alt">${d.alt.filter(a=>BYID[a]).map(a=>`<a href="#${a}">${esc(BYID[a].n)}</a>`).join("")}</div></div>
+    <div class="cta">${cta}</div>
+  </article>`;
+}
+
+function render(){
+  const q = st.q.trim().toLowerCase();
+  const list = D.filter(d => {
+    if (st.r !== "all" && d.r !== st.r) return false;
+    if (st.x.has("wajib") && d.ps !== "wajib") return false;
+    if (st.x.has("ebook") && !d.e) return false;
+    if (q) { const hay = [d.n,d.g,d.mk.join(" "),d.k.join(" "),d.sma.join(" ")].join(" ").toLowerCase(); if (!hay.includes(q)) return false; }
+    return true;
+  });
+  $("grid").innerHTML = list.length ? list.map(card).join("") : `<div class="empty">Belum ada jurusan yang cocok. Coba kata lain atau hapus filter.</div>`;
+  $("count").textContent = `${list.length} dari ${D.length} jurusan`;
+}
+
+$("q").addEventListener("input", e => { st.q = e.target.value; render(); });
+$("f-rumpun").addEventListener("click", e => {
+  const b = e.target.closest("[data-r]"); if (!b) return;
+  st.r = b.dataset.r;
+  document.querySelectorAll("#f-rumpun .chip").forEach(c => c.setAttribute("aria-pressed", String(c === b)));
+  render();
+});
+$("f-extra").addEventListener("click", e => {
+  const b = e.target.closest("[data-x]"); if (!b) return;
+  const k = b.dataset.x; st.x.has(k) ? st.x.delete(k) : st.x.add(k);
+  b.setAttribute("aria-pressed", String(st.x.has(k))); render();
+});
+
+function toast(t){ const el=$("toast"); el.textContent=t; el.classList.add("on"); clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.remove("on"),1800); }
+$("grid").addEventListener("click", async e => {
+  const c = e.target.closest("[data-cmp]");
+  if (c){ const id=c.dataset.cmp; sel = sel.includes(id) ? sel.filter(x=>x!==id) : [...sel, id].slice(-2);
+    document.querySelectorAll("[data-cmp]").forEach(x=>x.setAttribute("aria-pressed", String(sel.includes(x.dataset.cmp)))); tray(); return; }
+  const b = e.target.closest("[data-share]"); if (!b) return;
+  const id = b.dataset.share;
+  try { location.hash = id; } catch(_) {}
+  const url = location.href.split("#")[0] + "#" + id;
+  try { await navigator.clipboard.writeText(url); toast("Link jurusan disalin"); }
+  catch(_) { toast("Salin link dari address bar: #" + id); }
+});
+
+function focusHash(){
+  const id = (location.hash || "").slice(1);
+  if (!id || !D.some(d => d.id === id)) return;
+  if (!document.getElementById(id)) { st.r="all"; st.x.clear(); st.q=""; $("q").value="";
+    document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.r==="all"))); render(); }
+  const el = document.getElementById(id);
+  document.querySelectorAll(".card.hl").forEach(c => c.classList.remove("hl"));
+  el.classList.add("hl"); el.scrollIntoView({block:"start"});
+}
+
+$("gloss").innerHTML = ALL.glossary.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
+
+function tray(){
+  $("tray").classList.toggle("on", sel.length>0);
+  $("trayTxt").textContent = sel.length===1 ? `${BYID[sel[0]].n} dipilih. Pilih 1 lagi.` : `${sel.map(i=>BYID[i].n).join(" vs ")}`;
+  $("trayGo").disabled = sel.length<2;
+}
+function showCmp(){
+  if (sel.length<2) return;
+  const [a,b] = sel.map(i=>BYID[i]);
+  const row=(label,f)=>`<tr><th scope="row">${label}</th><td>${f(a)}</td><td>${f(b)}</td></tr>`;
+  const ul=arr=>`<ul>${arr.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+  $("cmp").innerHTML = `<table><thead><tr><th></th><th>${esc(a.n)}</th><th>${esc(b.n)}</th></tr></thead><tbody>
+    ${row("Rumpun",d=>esc(d.r))}
+    ${row("Gambaran",d=>esc(d.g))}
+    ${row("Yang dipelajari",d=>ul(d.mk))}
+    ${row("Bisa kerja jadi",d=>ul(d.k))}
+    ${row("Profesi / lisensi",d=>`<b>${PROF[d.ps]}</b><br>${esc(d.pt)}`)}
+    ${row("Pelajaran SMA",d=>esc(d.sma.join(", ")))}
+    ${row("Mitos yang sering muncul",d=>esc(d.mm))}
+  </tbody></table>`;
+  $("cmp").classList.add("on"); $("tray").classList.remove("on");
+  $("banding").scrollIntoView({block:"start"});
+}
+$("trayGo").addEventListener("click", showCmp);
+$("trayClr").addEventListener("click", ()=>{ sel=[]; tray(); render(); });
+
+const QZ = ALL.quiz; let qi=0, ans=[];
+function quiz(){
+  const el=$("quiz");
+  if (qi < QZ.length){
+    const q=QZ[qi];
+    el.innerHTML = `<div class="qprog" aria-hidden="true"><span style="width:${qi/QZ.length*100}%"></span></div>
+      <p class="small" style="margin:0;color:var(--muted)">Pertanyaan ${qi+1} dari ${QZ.length}</p>
+      <p class="qq">${esc(q.q)}</p>
+      <div class="qa">${q.a.map((o,i)=>`<button data-qa="${i}">${esc(o[0])}</button>`).join("")}</div>
+      ${qi>0?'<div class="qnav"><button data-qback>← Kembali</button></div>':''}`;
+  } else {
+    const score={}; ans.forEach(tags=>tags.forEach(t=>score[t]=(score[t]||0)+1));
+    const ranked=D.map(d=>({d,s:d.tags.reduce((a,t,i)=>a+(score[t]||0)*(3-i),0)})).sort((x,y)=>y.s-x.s).slice(0,3);
+    el.innerHTML = `<div class="qprog" aria-hidden="true"><span style="width:100%"></span></div>
+      <p class="qq">3 jurusan yang bisa kamu baca duluan:</p>
+      <div class="qres">${ranked.map(({d})=>`<a class="r" href="#${d.id}"><span><b>${esc(d.n)}</b><br><span style="color:var(--muted);font-size:14px">${esc(d.g.split(". ")[0])}.</span></span><span aria-hidden="true">→</span></a>`).join("")}</div>
+      <p style="margin:0;color:var(--muted);font-size:14px">Ini titik awal, bukan vonis. Baca kartunya, cek "Mirip tapi beda", lalu diskusikan dengan guru BK atau orang tua.</p>
+      <div class="qnav"><button data-qreset>Ulangi kuis</button></div>`;
+  }
+}
+$("quiz").addEventListener("click", e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  if (b.dataset.qa!==undefined){ ans[qi]=QZ[qi].a[+b.dataset.qa][1]; qi++; quiz(); }
+  else if (b.hasAttribute("data-qback")){ qi=Math.max(0,qi-1); ans.length=qi; quiz(); }
+  else if (b.hasAttribute("data-qreset")){ qi=0; ans=[]; quiz(); }
+});
+quiz();
+render();
+window.addEventListener("hashchange", focusHash);
+focusHash();
+</script>
+</body>
+</html>
